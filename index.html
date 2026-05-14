@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zona Futbolera</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#0f172a,#065f46);
+    color:white;
+}
+
+/* LOGIN */
+
+.login{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.login-box{
+    background:rgba(255,255,255,0.08);
+    padding:40px;
+    border-radius:20px;
+    width:350px;
+    text-align:center;
+    backdrop-filter:blur(10px);
+}
+
+.login-box h1{
+    color:#38bdf8;
+    margin-bottom:20px;
+}
+
+.login-box input{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    margin:20px 0;
+}
+
+.login-box button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#22c55e;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.login-box button:hover{
+    background:#15803d;
+}
+
+/* PAGINA */
+
+#pagina{
+    display:none;
+}
+
+header{
+    background:linear-gradient(90deg,#0284c7,#16a34a);
+    text-align:center;
+    padding:40px;
+}
+
+header h1{
+    font-size:50px;
+}
+
+header p{
+    margin-top:10px;
+}
+
+nav{
+    background:#0f172a;
+    padding:15px;
+    text-align:center;
+}
+
+nav button{
+    background:none;
+    border:none;
+    color:white;
+    margin:0 10px;
+    font-size:17px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+nav button:hover{
+    color:#38bdf8;
+}
+
+.seccion{
+    display:none;
+    width:90%;
+    max-width:1000px;
+    margin:auto;
+    padding:40px 0;
+}
+
+.activa{
+    display:block;
+}
+
+.card{
+    background:#1e293b;
+    padding:25px;
+    border-radius:15px;
+    margin-bottom:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.4);
+}
+
+.card h2{
+    color:#4ade80;
+    margin-bottom:15px;
+}
+
+.card p{
+    line-height:1.8;
+}
+
+img{
+    width:100%;
+    border-radius:15px;
+    margin-top:15px;
+}
+
+footer{
+    background:#020617;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+
+<div class="login" id="login">
+
+    <div class="login-box">
+
+        <h1>⚽ Zona Futbolera ⚽</h1>
+
+        <p>
+            Escribe tu nombre para entrar a la página.
+        </p>
+
+        <input type="text" id="nombre" placeholder="Tu nombre">
+
+        <button onclick="entrar()">Entrar</button>
+
+    </div>
+
+</div>
+
+<!-- PAGINA -->
+
+<div id="pagina">
+
+<header>
+
+    <h1>⚽ Mundo del Fútbol ⚽</h1>
+
+    <p id="saludo"></p>
+
+</header>
+
+<!-- MENU -->
+
+<nav>
+
+    <button onclick="mostrar('inicio')">Inicio</button>
+
+    <button onclick="mostrar('noticias')">Noticias</button>
+
+    <button onclick="mostrar('jugadores')">Jugadores</button>
+
+    <button onclick="mostrar('equipos')">Equipos</button>
+
+    <button onclick="mostrar('historia')">Historia</button>
+
+</nav>
+
+<!-- INICIO -->
+
+<section id="inicio" class="seccion activa">
+
+    <div class="card">
+
+        <h2>⚽ Bienvenido</h2>
+
+        <p>
+            Esta página está dedicada al fútbol. Aquí puedes
+            aprender sobre equipos, jugadores, historia y noticias.
+            Usa el menú superior para cambiar de sección.
+        </p>
+
+        <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=1200&auto=format&fit=crop">
+
+    </div>
+
+</section>
+
+<!-- NOTICIAS -->
+
+<section id="noticias" class="seccion">
+
+    <div class="card">
+
+        <h2>📰 Noticias del Fútbol</h2>
+
+        <p>
+            Las noticias muestran información reciente sobre
+            partidos, torneos y resultados importantes.
+        </p>
+
+        <p>
+            Los equipos compiten cada semana para ganar campeonatos
+            nacionales e internacionales.
+        </p>
+
+        <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?q=80&w=1200&auto=format&fit=crop">
+
+    </div>
+
+</section>
+
+<!-- JUGADORES -->
+
+<section id="jugadores" class="seccion">
+
+    <div class="card">
+
+        <h2>🌟 Jugadores</h2>
+
+        <p>
+            Los jugadores son las personas que participan en el partido.
+            Cada jugador tiene una posición:
+        </p>
+
+        <p>
+            <strong>Portero:</strong> evita los goles.
+        </p>
+
+        <p>
+            <strong>Defensa:</strong> protege el área del equipo.
+        </p>
+
+        <p>
+            <strong>Mediocampista:</strong> conecta defensa y ataque.
+        </p>
+
+        <p>
+            <strong>Delantero:</strong> intenta marcar goles.
+        </p>
+
+        <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?q=80&w=1200&auto=format&fit=crop">
+
+    </div>
+
+</section>
+
+<!-- EQUIPOS -->
+
+<section id="equipos" class="seccion">
+
+    <div class="card">
+
+        <h2>🏆 Equipos</h2>
+
+        <p>
+            Un equipo de fútbol tiene once jugadores y un entrenador.
+        </p>
+
+        <p>
+            Los equipos entrenan todos los días para mejorar
+            estrategia, velocidad y trabajo en grupo.
+        </p>
+
+        <p>
+            Algunos equipos famosos son:
+        </p>
+
+        <p>
+            • Real Madrid<br>
+            • Barcelona<br>
+            • Manchester City<br>
+            • Liverpool
+        </p>
+
+        <img src="https://images.unsplash.com/photo-1508098682722-e99c643e7485?q=80&w=1200&auto=format&fit=crop">
+
+    </div>
+
+</section>
+
+<!-- HISTORIA -->
+
+<section id="historia" class="seccion">
+
+    <div class="card">
+
+        <h2>📘 Historia del Fútbol</h2>
+
+        <p>
+            El fútbol moderno nació en Inglaterra en el siglo XIX.
+        </p>
+
+        <p>
+            Con el tiempo se convirtió en el deporte más popular
+            del mundo y actualmente millones de personas lo juegan
+            y lo ven por televisión.
+        </p>
+
+        <p>
+            La Copa Mundial es el torneo más importante y se realiza
+            cada cuatro años.
+        </p>
+
+        <img src="https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a?q=80&w=1200&auto=format&fit=crop">
+
+    </div>
+
+</section>
+
+<footer>
+
+    <p>© 2026 Zona Futbolera</p>
+
+</footer>
+
+</div>
+
+<script>
+
+/* ENTRAR */
+
+function entrar(){
+
+    let nombre = document.getElementById("nombre").value;
+
+    if(nombre.trim() !== ""){
+
+        document.getElementById("login").style.display = "none";
+
+        document.getElementById("pagina").style.display = "block";
+
+        document.getElementById("saludo").innerHTML =
+        "Hola " + nombre + " 👋 disfruta del fútbol";
+
+    } else {
+
+        alert("Escribe tu nombre");
+
+    }
+
+}
+
+/* MENU */
+
+function mostrar(id){
+
+    let secciones = document.querySelectorAll(".seccion");
+
+    secciones.forEach(function(seccion){
+
+        seccion.classList.remove("activa");
+
+    });
+
+    document.getElementById(id).classList.add("activa");
+
+}
+
+</script>
+
+</body>
+</html>
